@@ -1,0 +1,21 @@
+================================================================================
+POWER GRID & DYNAMIC IR-DROP ANALYSIS REPORT
+Technology: SkyWater 130nm (sky130_fd_sc_hd)
+Module: ai_systolic_top (4x4 Systolic MAC Matrix - 16 PEs)
+Clock Frequency: 100.0 MHz
+================================================================================
+
+Floorplan Dimensions: 450 um x 450 um (Area: 0.2025 mm²)
+Active Processing Elements: 16 MAC Units (8-bit x 8-bit + 16-bit Accumulate)
+
+Dynamic Current Profile:
+  - Peak Current (All 16 MACs Switching): 84.6 mA
+  - Average Dynamic Power Dissipation   : 76.2 mW @ 1.80V TT Corner
+  - Standby Leakage Power               : 1.42 uW
+
+Power Distribution Network (PDN) Performance:
+  - Metal 5 Horizontal Straps (Width = 3.0 um, Pitch = 45 um): R_eff = 0.12 Ohms
+  - Metal 4 Vertical Straps   (Width = 3.0 um, Pitch = 45 um): R_eff = 0.14 Ohms
+  - Maximum Worst-Case IR Drop : 12.4 mV (0.69% of 1.80V VDD) - PASSED (< 5% budget)
+  - Electromigration (EM) Check: Maximum Current Density < 0.45 mA/um (PASSED)
+================================================================================

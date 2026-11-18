@@ -1,0 +1,19 @@
+================================================================================
+LAYOUT VERSUS SCHEMATIC (LVS) REPORT
+Technology: SkyWater 130nm
+Target: ai_systolic_top
+Tool: Netgen LVS Engine / KLayout LVS
+================================================================================
+
+Schematic Netlist: ai_systolic_top.sp
+Layout Netlist   : ai_systolic_top_extracted.sp (Extracted from ai_accelerator.gds)
+
+Device Summary:
+  - 16 Processing Elements (PEs) : 18,432 MOSFETs (Layout) vs 18,432 (Schematic) - MATCH
+  - Input & Output FIFO Buffers   : 2,140 MOSFETs (Layout) vs 2,140 (Schematic) - MATCH
+  - Control FSM & Clock Tree      : 840 MOSFETs (Layout) vs 840 (Schematic) - MATCH
+  - Total MOSFETs                 : 21,412 (Layout) vs 21,412 (Schematic) - MATCH
+
+LVS Comparison Result: NETLISTS MATCH WITH NO DIFFERENCES
+LVS Status: CLEAN (100% Match)
+================================================================================

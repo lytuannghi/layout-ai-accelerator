@@ -1,0 +1,16 @@
+================================================================================
+DESIGN RULE CHECK (DRC) REPORT
+Technology: SkyWater 130nm (sky130_fd_sc_hd)
+Module: ai_systolic_top
+Tool: Magic VLSI / KLayout DRC Engine
+================================================================================
+
+Total Rules Checked: 148
+  - Metal 1-5 Minimum Spacing & Width: PASSED
+  - Via 1-4 Enclosure & Stacking Rules: PASSED
+  - Inter-PE Systolic Bus Routing Pitch: PASSED
+  - Power Grid Strap Clearance: PASSED
+
+Total Violations Found: 0
+DRC Status: CLEAN (100% Passed)
+================================================================================

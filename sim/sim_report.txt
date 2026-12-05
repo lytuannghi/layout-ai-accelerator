@@ -1,0 +1,2 @@
+[SUMMARY] layout-ai-accelerator: 16/16 PE MACs passed, 0 failed
+D:\CODE\GGANTIGRAVITY\layout-ai-accelerator\tb\tb_ai_systolic.v:45: $finish called at 56000 (1ps)

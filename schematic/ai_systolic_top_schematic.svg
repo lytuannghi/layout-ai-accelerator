@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 610" width="1320" height="610" style="background:#090d16; font-family:'Consolas','Courier New',monospace;">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#131c2e" stroke-width="0.8"/>
+    </pattern>
+    <marker id="arr_CLK_RST" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr_BUS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr_IO_DATA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr_STATUS_IRQ" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr_NET" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1320" height="610" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1288" height="578" rx="10" fill="#0d1321" fill-opacity="0.92" stroke="#1e293b" stroke-width="2"/>
+  <rect x="28" y="26" width="1264" height="74" rx="6" fill="#111a2e" stroke="#25334d" stroke-width="1.5"/>
+  <text x="46" y="54" fill="#38bdf8" font-size="18" font-weight="bold">RTL SCHEMATIC: ai_systolic_top</text>
+  <text x="46" y="79" fill="#94a3b8" font-size="12">layout-ai-accelerator | Source: rtl/ai_systolic_top.v | Instances: 0 (0 total) | Ports: 6 in / 2 out | Params: Default Params</text>
+  <rect x="220" y="114" width="880" height="396" rx="8" fill="#0b101b" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="232" y="132" fill="#64748b" font-size="11" font-weight="bold">MODULE BOUNDARY: ai_systolic_top</text>
+  <rect x="34" y="163" width="172" height="22" rx="4" fill="#78350f" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="198" y="178" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="end">clk</text>
+  <line x1="206" y1="174" x2="220" y2="174" stroke="#fbbf24" stroke-width="1.4"/>
+  <circle cx="220" cy="174" r="3.2" fill="#fbbf24"/>
+  <line x1="220" y1="174" x2="265" y2="174" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.2" marker-end="url(#arr_CLK_RST)"/>
+  <rect x="34" y="221" width="172" height="22" rx="4" fill="#78350f" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="198" y="236" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="end">rst_n</text>
+  <line x1="206" y1="232" x2="220" y2="232" stroke="#fbbf24" stroke-width="1.4"/>
+  <circle cx="220" cy="232" r="3.2" fill="#fbbf24"/>
+  <line x1="220" y1="232" x2="265" y2="232" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.2" marker-end="url(#arr_CLK_RST)"/>
+  <rect x="34" y="279" width="172" height="22" rx="4" fill="#0c4a6e" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="198" y="294" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="end">clear_acc</text>
+  <line x1="206" y1="290" x2="220" y2="290" stroke="#38bdf8" stroke-width="1.4"/>
+  <circle cx="220" cy="290" r="3.2" fill="#38bdf8"/>
+  <line x1="220" y1="290" x2="265" y2="290" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2" marker-end="url(#arr_BUS)"/>
+  <rect x="34" y="338" width="172" height="22" rx="4" fill="#4c1d95" fill-opacity="0.45" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="198" y="353" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="end">valid_in</text>
+  <line x1="206" y1="349" x2="220" y2="349" stroke="#c084fc" stroke-width="1.4"/>
+  <circle cx="220" cy="349" r="3.2" fill="#c084fc"/>
+  <line x1="220" y1="349" x2="265" y2="349" stroke="#c084fc" stroke-opacity="0.55" stroke-width="1.2" marker-end="url(#arr_STATUS_IRQ)"/>
+  <rect x="34" y="396" width="172" height="22" rx="4" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.2"/>
+  <text x="198" y="411" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="end">act_west[32]</text>
+  <line x1="206" y1="407" x2="220" y2="407" stroke="#34d399" stroke-width="2.2"/>
+  <line x1="210" y1="411" x2="216" y2="403" stroke="#34d399" stroke-width="1.3"/>
+  <circle cx="220" cy="407" r="3.2" fill="#34d399"/>
+  <line x1="220" y1="407" x2="265" y2="407" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2" marker-end="url(#arr_IO_DATA)"/>
+  <rect x="34" y="454" width="172" height="22" rx="4" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.2"/>
+  <text x="198" y="469" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="end">wgt_north[32]</text>
+  <line x1="206" y1="465" x2="220" y2="465" stroke="#34d399" stroke-width="2.2"/>
+  <line x1="210" y1="469" x2="216" y2="461" stroke="#34d399" stroke-width="1.3"/>
+  <circle cx="220" cy="465" r="3.2" fill="#34d399"/>
+  <line x1="220" y1="465" x2="265" y2="465" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2" marker-end="url(#arr_IO_DATA)"/>
+  <rect x="1114" y="221" width="172" height="22" rx="4" fill="#4c1d95" fill-opacity="0.45" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="1122" y="236" fill="#e2e8f0" font-size="11" font-weight="bold">valid_out</text>
+  <line x1="1100" y1="232" x2="1114" y2="232" stroke="#c084fc" stroke-width="1.4"/>
+  <circle cx="1100" cy="232" r="3.2" fill="#c084fc"/>
+  <line x1="1055" y1="232" x2="1096" y2="232" stroke="#c084fc" stroke-opacity="0.55" stroke-width="1.2" marker-end="url(#arr_STATUS_IRQ)"/>
+  <rect x="1114" y="396" width="172" height="22" rx="4" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.2"/>
+  <text x="1122" y="411" fill="#e2e8f0" font-size="11" font-weight="bold">acc_out[256]</text>
+  <line x1="1100" y1="407" x2="1114" y2="407" stroke="#34d399" stroke-width="2.2"/>
+  <line x1="1104" y1="411" x2="1110" y2="403" stroke="#34d399" stroke-width="1.3"/>
+  <circle cx="1100" cy="407" r="3.2" fill="#34d399"/>
+  <line x1="1055" y1="407" x2="1096" y2="407" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2" marker-end="url(#arr_IO_DATA)"/>
+  <rect x="430" y="150" width="460" height="320" rx="8" fill="#131c2e" stroke="#34d399" stroke-width="2"/>
+  <text x="660" y="182" fill="#34d399" font-size="15" font-weight="bold" text-anchor="middle">LEAF MODULE DATAPATH: ai_systolic_top</text>
+  <rect x="470" y="215" width="380" height="52" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="660" y="245" fill="#e2e8f0" font-size="12" text-anchor="middle">Combinational Next-State / Decode / ALU Logic</text>
+  <rect x="470" y="290" width="380" height="52" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="660" y="320" fill="#e2e8f0" font-size="12" text-anchor="middle">Synchronous Flip-Flop Pipeline &amp; State Registers</text>
+  <rect x="28" y="550" width="1264" height="32" rx="5" fill="#111a2e" stroke="#1e293b"/>
+  <line x1="48" y1="566" x2="72" y2="566" stroke="#fbbf24" stroke-width="3"/>
+  <text x="80" y="570" fill="#cbd5e1" font-size="11">Clock / Reset</text>
+  <line x1="268" y1="566" x2="292" y2="566" stroke="#38bdf8" stroke-width="3"/>
+  <text x="300" y="570" fill="#cbd5e1" font-size="11">Host Bus (APB/AXI)</text>
+  <line x1="488" y1="566" x2="512" y2="566" stroke="#34d399" stroke-width="3"/>
+  <text x="520" y="570" fill="#cbd5e1" font-size="11">Datapath / PHY I/O</text>
+  <line x1="708" y1="566" x2="732" y2="566" stroke="#c084fc" stroke-width="3"/>
+  <text x="740" y="570" fill="#cbd5e1" font-size="11">Interrupt / Status</text>
+  <text x="1272" y="570" fill="#64748b" font-size="11" text-anchor="end">SkyWater 130nm ASIC Schematic Flow</text>
+</svg>

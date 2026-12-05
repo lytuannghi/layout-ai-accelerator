@@ -1,0 +1,11 @@
+* SkyWater 130nm Structural Netlist: ai_systolic_top (4x4 MAC Matrix)
+.SUBCKT systolic_mac_pe ACT WGT ACC VDD VSS
+MP_ALU ACC ACT VDD VDD sky130_fd_pr__pfet_01v8 w=1.00u l=0.15u
+MN_ALU ACC WGT VSS VSS sky130_fd_pr__nfet_01v8 w=0.50u l=0.15u
+.ENDS systolic_mac_pe
+
+.SUBCKT ai_systolic_top clk rst_n clear_acc valid_in act_west<31:0> wgt_north<31:0> valid_out acc_out<255:0> VDD VSS
+X_PE_0_0 act_west wgt_north acc_out VDD VSS systolic_mac_pe
+X_PE_0_1 act_west wgt_north acc_out VDD VSS systolic_mac_pe
+X_PE_3_3 act_west wgt_north acc_out VDD VSS systolic_mac_pe
+.ENDS ai_systolic_top

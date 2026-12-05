@@ -1,0 +1,60 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN ai_systolic_top ;
+TECHNOLOGY SkyWater_130nm ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 450000 450000 ) ;
+
+COMPONENTS 16 ;
+  - X_PE_0_0 systolic_mac_pe + FIXED ( 45000 45000 ) N ;
+  - X_PE_0_1 systolic_mac_pe + FIXED ( 135000 45000 ) N ;
+  - X_PE_0_2 systolic_mac_pe + FIXED ( 225000 45000 ) N ;
+  - X_PE_0_3 systolic_mac_pe + FIXED ( 315000 45000 ) N ;
+  - X_PE_1_0 systolic_mac_pe + FIXED ( 45000 135000 ) N ;
+  - X_PE_1_1 systolic_mac_pe + FIXED ( 135000 135000 ) N ;
+  - X_PE_1_2 systolic_mac_pe + FIXED ( 225000 135000 ) N ;
+  - X_PE_1_3 systolic_mac_pe + FIXED ( 315000 135000 ) N ;
+  - X_PE_2_0 systolic_mac_pe + FIXED ( 45000 225000 ) N ;
+  - X_PE_2_1 systolic_mac_pe + FIXED ( 135000 225000 ) N ;
+  - X_PE_2_2 systolic_mac_pe + FIXED ( 225000 225000 ) N ;
+  - X_PE_2_3 systolic_mac_pe + FIXED ( 315000 225000 ) N ;
+  - X_PE_3_0 systolic_mac_pe + FIXED ( 45000 315000 ) N ;
+  - X_PE_3_1 systolic_mac_pe + FIXED ( 135000 315000 ) N ;
+  - X_PE_3_2 systolic_mac_pe + FIXED ( 225000 315000 ) N ;
+  - X_PE_3_3 systolic_mac_pe + FIXED ( 315000 315000 ) N ;
+END COMPONENTS
+
+PINS 8 ;
+  - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2000 -2000 ) ( 2000 2000 )
+    + FIXED ( 22000 2000 ) N ;
+  - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2000 -2000 ) ( 2000 2000 )
+    + FIXED ( 42000 2000 ) N ;
+  - clear_acc + NET clear_acc + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2000 -2000 ) ( 2000 2000 )
+    + FIXED ( 62000 2000 ) N ;
+  - valid_in + NET valid_in + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2000 -2000 ) ( 2000 2000 )
+    + FIXED ( 2000 26000 ) N ;
+  - act_west + NET act_west + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2000 -35000 ) ( 2000 35000 )
+    + FIXED ( 2000 80000 ) N ;
+  - wgt_north + NET wgt_north + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -35000 -2000 ) ( 35000 2000 )
+    + FIXED ( 80000 448000 ) N ;
+  - valid_out + NET valid_out + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2000 -2000 ) ( 2000 2000 )
+    + FIXED ( 448000 200000 ) N ;
+  - acc_out + NET acc_out + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -35000 -2000 ) ( 35000 2000 )
+    + FIXED ( 80000 2000 ) N ;
+END PINS
+
+SPECIALNETS 2 ;
+  - VDD + USE POWER + ROUTED met5 5000 ( 26000 28500 ) ( 424000 28500 ) ;
+  - VSS + USE GROUND + ROUTED met5 5000 ( 34000 36500 ) ( 416000 36500 ) ;
+END SPECIALNETS
+
+END DESIGN

@@ -10,45 +10,7 @@ import random
 from verify_gds_drc import verify_gds
 
 
-class GDSWriter:
-    def __init__(self, filename, libname="AI_ACCEL_LIB"):
-        self.filename = filename
-        self.f = open(filename, "wb")
-        self.write_record(0x0002, struct.pack(">h", 600))
-        self.write_record(0x0102, b"\x00" * 24)
-        nb = (libname + "\x00").encode("ascii")
-        if len(nb) % 2 != 0:
-            nb += b"\x00"
-        self.write_record(0x0206, nb)
-        self.write_record(0x0305, struct.pack(">dd", 0.001, 1e-9))
-
-    def write_record(self, rec_type, data=b""):
-        self.f.write(struct.pack(">HH", 4 + len(data), rec_type))
-        if data:
-            self.f.write(data)
-
-    def start_structure(self, strname):
-        self.write_record(0x0502, b"\x00" * 24)
-        nb = (strname + "\x00").encode("ascii")
-        if len(nb) % 2 != 0:
-            nb += b"\x00"
-        self.write_record(0x0606, nb)
-
-    def end_structure(self):
-        self.write_record(0x0700)
-
-    def add_box(self, layer, datatype, x1, y1, x2, y2):
-        coords = [int(x1), int(y1), int(x2), int(y1), int(x2), int(y2), int(x1), int(y2), int(x1), int(y1)]
-        self.write_record(0x0800)
-        self.write_record(0x0d02, struct.pack(">h", layer))
-        self.write_record(0x0e02, struct.pack(">h", datatype))
-        self.write_record(0x1003, struct.pack(f">{len(coords)}i", *coords))
-        self.write_record(0x1100)
-
-    def close(self):
-        self.write_record(0x0400)
-        self.f.close()
-
+from build_layout_engine import GDSWriter, export_lef_def
 
 def build_ai_accelerator_layout(out_path, report_path):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -136,6 +98,27 @@ def build_ai_accelerator_layout(out_path, report_path):
         gds.add_box(L_PIN, 0, 0, OFFSET_Y + i * PE_PITCH + 20000, 5000, OFFSET_Y + i * PE_PITCH + 50000)
         gds.add_box(L_PIN, 0, OFFSET_X + i * PE_PITCH + 20000, DIE_SIZE - 5000, OFFSET_X + i * PE_PITCH + 50000, DIE_SIZE)
         gds.add_box(L_PIN, 0, OFFSET_X + i * PE_PITCH + 20000, 0, OFFSET_X + i * PE_PITCH + 50000, 5000)
+
+
+    for r in range(4):
+        for c in range(4):
+            gds.add_text(L_MET5, OFFSET_X + c*PE_PITCH + PE_SIZE//2, OFFSET_Y + r*PE_PITCH + PE_SIZE//2, f"X_PE_{r}_{c}", mag=2.8)
+    for pname, x, y in [("clk", 22000, 2500), ("rst_n", 42000, 2500), ("clear_acc", 62000, 2500),
+                        ("valid_in", 2500, 25000), ("act_west", 2500, OFFSET_Y+PE_SIZE//2),
+                        ("wgt_north", OFFSET_X+PE_SIZE//2, DIE_SIZE-2500), ("valid_out", DIE_SIZE-2500, 200000),
+                        ("acc_out", OFFSET_X+PE_SIZE//2, 2500)]:
+        gds.add_text(L_PIN, x, y, pname, mag=2.4)
+    root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    export_lef_def(
+        os.path.join(root_dir, "lef", "ai_systolic_top.lef"),
+        os.path.join(root_dir, "def", "ai_systolic_top.def"),
+        "ai_systolic_top", DIE_SIZE, DIE_SIZE,
+        [("clk","input","met3",20000,0,24000,4000),("rst_n","input","met3",40000,0,44000,4000),
+         ("clear_acc","input","met3",60000,0,64000,4000),("valid_in","input","met3",0,24000,4000,28000),
+         ("act_west","input","met3",0,OFFSET_Y,4000,OFFSET_Y+PE_SIZE),("wgt_north","input","met3",OFFSET_X,DIE_SIZE-4000,OFFSET_X+PE_SIZE,DIE_SIZE),
+         ("valid_out","output","met3",DIE_SIZE-4000,198000,DIE_SIZE,202000),("acc_out","output","met3",OFFSET_X,0,OFFSET_X+PE_SIZE,4000)],
+        [(f"X_PE_{r}_{c}","systolic_mac_pe",OFFSET_X+c*PE_PITCH,OFFSET_Y+r*PE_PITCH,OFFSET_X+c*PE_PITCH+PE_SIZE,OFFSET_Y+r*PE_PITCH+PE_SIZE) for r in range(4) for c in range(4)],
+    )
 
     gds.end_structure()
     gds.close()

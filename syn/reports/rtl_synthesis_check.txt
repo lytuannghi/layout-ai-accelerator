@@ -1,0 +1,19 @@
+================================================================================
+RTL SYNTHESIS READINESS & CONSTRAINT REPORT: layout-ai-accelerator
+Method : Static Verilog/SV Structural Parser + SDC Constraint Audit
+Note   : Foundry Gate-Level Netlist & STA require PDK Liberty (.lib) + Synopsys/OpenROAD
+================================================================================
+RTL Source Files Inspected : 1
+Code Lines (Non-Comment)   : 36
+Sequential Blocks          : 1
+Combinational Blocks       : 0
+Declared reg/logic Signals : 4
+
+MODULE BREAKDOWN:
+  rtl\ai_systolic_top.v                         | modules=ai_systolic_top              | loc=  36 | seq= 1 | comb= 0
+
+SDC CLOCK CONSTRAINTS:
+  ai_systolic_top.sdc: port=clk | period=10.00 ns | target=100.00 MHz
+
+ARITHMETIC DIVISION/MODULO CHECK: CLEAN (0 combinational / or % operators)
+================================================================================

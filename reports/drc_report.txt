@@ -1,9 +1,9 @@
 ====================================================================================
 GEOMETRIC GDSII DESIGN RULE CHECK (DRC) VERIFICATION REPORT
 Technology      : SkyWater 130nm
-Top Cell        : ai_systolic_top
+Top Cell        : ai_systolic_top (Hierarchy Cells: 1)
 GDSII File      : gds\ai_accelerator.gds
-GDSII Size      : 1,433,218 bytes | ENDLIB=True
+GDSII Size      : 1,434,742 bytes | Polygons=22,392 | Labels=24 | ENDLIB=True
 Die Bounding Box: (0.00, 0.00) um to (450.00, 450.00) um [450.00 um x 450.00 um]
 Checker Engine  : Python Geometric GDSII Sweep-Line DRC Verifier (Reference Deck)
 ====================================================================================
@@ -21,6 +21,7 @@ LAYER-BY-LAYER GEOMETRIC CHECKS:
   L108 (PAD     ): polys=    12, density= 0.89%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
   L235 (DIEAREA ): polys=     1, density=100.00%, width_err=0, space_err=0, overlap_err=0, oob_err=0 -> PASSED
 ------------------------------------------------------------------------------------
-TOTAL GEOMETRIC DRC VIOLATIONS: 0
-DRC STATUS: CLEAN (0 VIOLATIONS)
+TOTAL GEOMETRIC DRC VIOLATIONS : 0
+SIGN-OFF GEOMETRIC VERDICT     : CLEAN - 0 VIOLATIONS
+Note: Foundry Magic/KLayout tape-out DRC uses PDK tech decks for full boolean rules.
 ====================================================================================

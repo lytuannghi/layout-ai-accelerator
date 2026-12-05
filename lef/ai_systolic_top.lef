@@ -1,0 +1,99 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+# Technology: SkyWater 130nm (1 DBU = 1 nm)
+
+MACRO ai_systolic_top
+  CLASS BLOCK ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 450.000 BY 450.000 ;
+  SYMMETRY X Y R90 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 20.000 0.000 24.000 4.000 ;
+    END
+  END clk
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 40.000 0.000 44.000 4.000 ;
+    END
+  END rst_n
+  PIN clear_acc
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 60.000 0.000 64.000 4.000 ;
+    END
+  END clear_acc
+  PIN valid_in
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 0.000 24.000 4.000 28.000 ;
+    END
+  END valid_in
+  PIN act_west
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 0.000 45.000 4.000 115.000 ;
+    END
+  END act_west
+  PIN wgt_north
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 45.000 446.000 115.000 450.000 ;
+    END
+  END wgt_north
+  PIN valid_out
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 446.000 198.000 450.000 202.000 ;
+    END
+  END valid_out
+  PIN acc_out
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 45.000 0.000 115.000 4.000 ;
+    END
+  END acc_out
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 26.000 424.000 31.000 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 34.000 424.000 39.000 ;
+    END
+  END VSS
+  OBS
+    LAYER met4 ;
+      RECT 26.000 26.000 424.000 424.000 ;
+    LAYER met5 ;
+      RECT 26.000 26.000 424.000 424.000 ;
+  END
+END ai_systolic_top
+
+END LIBRARY
